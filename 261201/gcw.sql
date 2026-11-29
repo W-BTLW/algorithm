@@ -1,0 +1,20 @@
+SELECT
+    bk.AUTHOR_ID,
+    (
+        SELECT auth.AUTHOR_NAME
+        FROM AUTHOR auth
+        WHERE auth.AUTHOR_ID = bk.AUTHOR_ID
+    ) AS AUTHOR_NAME,
+    bk.CATEGORY,
+    SUM(bks.SALES * bk.PRICE) AS TOTAL_SALES
+FROM BOOK bk
+JOIN BOOK_SALES bks
+    ON bk.BOOK_ID = bks.BOOK_ID
+WHERE bks.SALES_DATE >= '2022-01-01'
+  AND bks.SALES_DATE < '2022-02-01'
+GROUP BY
+    bk.AUTHOR_ID,
+    bk.CATEGORY
+ORDER BY
+    bk.AUTHOR_ID ASC,
+    bk.CATEGORY DESC;
